@@ -1,6 +1,6 @@
 import {db,renameCustomer} from '../data/db'
 import {inr,dateStr,reminderText,waLink} from '../utils/messages'
-import {t,LANG_IDS,LANG_LABELS} from '../i18n'
+import {t,getLang,LANG_IDS,LANG_LABELS} from '../i18n'
 import {localizedName} from '../utils/localizedName'
 export default function CustomerDetail({c,entries,balance,onBack,onManual,onDelete,onDelEntry}){
   let run=0
@@ -14,7 +14,7 @@ export default function CustomerDetail({c,entries,balance,onBack,onManual,onDele
     <input aria-label={t('phonePlaceholder')} placeholder={t('phonePlaceholder')} inputMode="tel" defaultValue={c.phone} onBlur={e=>db.customers.update(c.id,{phone:e.target.value})} className="mb-2 min-h-12 w-full rounded-xl border p-2 dark:bg-slate-800"/>
     <select aria-label={t('language')} value={c.language} onChange={e=>db.customers.update(c.id,{language:e.target.value})} className="mb-3 min-h-12 w-full rounded-xl border p-2 dark:bg-slate-800">{LANG_IDS.map(l=><option key={l} value={l}>{LANG_LABELS[l]}</option>)}</select>
     <div className="mb-3 grid grid-cols-2 gap-2">
-      <a className="bp flex items-center justify-center text-center" target="_blank" rel="noreferrer" href={waLink(c.phone,reminderText(c.language,{name:localizedName(c),amount:balance}))}>{t('waReminder')}</a>
+      <a className="bp flex items-center justify-center text-center" target="_blank" rel="noreferrer" href={waLink(c.phone,reminderText(getLang(),{name:localizedName(c),amount:balance}))}>{t('waReminder')}</a>
       <button className="bn" onClick={onManual}>{t('addEntry')}</button></div>
     <button className="bd mb-4 w-full" onClick={del}>{t('deleteCustomer')}</button>
     <ul>{hist.map(e=><li key={e.id} className="flex items-center justify-between border-t py-2 dark:border-slate-700">
