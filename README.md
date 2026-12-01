@@ -210,10 +210,6 @@ The build output is static, so any static host works.
 1. Push the repository to GitHub and import it in Vercel.
 2. Build command: `npm run build`. Output directory: `dist`.
 
-**Netlify**
-1. Push to GitHub and import in Netlify, or run `netlify deploy --prod --dir=dist`.
-2. Build command: `npm run build`. Publish directory: `dist`.
-
 > **HTTPS is required** for microphone access on deployed URLs. Vercel and Netlify provide it by default. After deploying, test the microphone and the install flow on a real phone.
 
 ---
